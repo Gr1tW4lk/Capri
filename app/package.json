@@ -1,0 +1,27 @@
+{
+  "name": "capri",
+  "productName": "Капри",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Капри — живой ИИ-компаньон на рабочем столе (фан-проект)",
+  "author": "Капри",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "pixi.js": "^8.22.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "koffi": "^3.3.7"
+  }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Капри — настройки</title>
+  <style>
+    :root { --k: #07040c; --card: #0d0815; --line: #241638; --cr: #ff0846; --gr: #00fa6b; --pu: #c536ca; --wh: #f6f3fa; --mute: rgba(246, 243, 250, 0.5); --ui: Bahnschrift, 'Segoe UI', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--k); color: var(--wh); font: 400 15px/1.4 var(--ui); user-select: none; overflow: hidden; }
+    .bar { height: 42px; display: flex; align-items: center; gap: 12px; padding-left: 18px; -webkit-app-region: drag; border-bottom: 1px solid var(--line); }
+    .bar .dot { width: 9px; height: 9px; background: var(--gr); transform: rotate(45deg); }
+    .bar .t { letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; font-size: 12px; color: var(--gr); }
+    .bar .s { color: var(--mute); font-size: 13px; }
+    .bar .x { margin-left: auto; width: 46px; height: 100%; -webkit-app-region: no-drag; cursor: pointer; position: relative; }
+    .bar .x::before, .bar .x::after { content: ''; position: absolute; left: 16px; right: 16px; top: 20px; height: 1px; background: var(--wh); transform: rotate(45deg); }
+    .bar .x::after { transform: rotate(-45deg); }
+    .bar .x:hover { background: var(--cr); }
+    .main { display: flex; height: calc(100% - 42px); }
+    nav { width: 190px; padding: 14px 0; border-right: 1px solid var(--line); }
+    nav button { display: block; width: 100%; text-align: left; padding: 10px 20px; background: none; border: 0; color: var(--mute); font: inherit; cursor: pointer; border-left: 3px solid transparent; }
+    nav button:hover { color: var(--wh); }
+    nav button.on { color: var(--wh); border-left-color: var(--cr); background: var(--card); }
+    section { flex: 1; padding: 22px 28px; overflow-y: auto; display: none; }
+    section.on { display: block; }
+    h2 { margin: 0 0 16px; font-size: 20px; font-weight: 600; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .row .l b { display: block; font-weight: 500; }
+    .row .l span { color: var(--mute); font-size: 13px; }
+    select, input[type=text], input[type=password] { background: var(--card); color: var(--wh); border: 1px solid var(--line); padding: 7px 10px; font: inherit; min-width: 220px; max-width: 300px; outline: none; }
+    select:focus, input[type=text]:focus, input[type=password]:focus { border-color: var(--pu); }
+    input[type=range] { width: 220px; accent-color: var(--cr); }
+    .sw { position: relative; width: 46px; height: 24px; background: var(--line); cursor: pointer; flex: none; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); }
+    .sw::after { content: ''; position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; background: var(--mute); transition: left 0.12s steps(3); }
+    .sw.on { background: var(--cr); }
+    .sw.on::after { left: 26px; background: var(--wh); }
+    .note { margin-top: 18px; padding: 10px 14px; border-left: 3px solid var(--gr); background: var(--card); color: var(--mute); font-size: 13px; }
+    .val { color: var(--gr); font-variant-numeric: tabular-nums; }
+    .val.hush { color: var(--mute); letter-spacing: 0.04em; }
+    .row.wide { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .row.wide .val { font-size: 13px; line-height: 1.6; }
+    .row.off .val { color: var(--mute); }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--pu); }
+    .mem { margin-top: 6px; }
+    .mem .rel { margin: 12px 0 2px; color: var(--pu); font-size: 13px; letter-spacing: 0.04em; }
+    .mem .empty { margin: 16px 0; color: var(--mute); }
+    .mem h3 { margin: 18px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gr); }
+    .mem .fact { display: flex; align-items: baseline; gap: 12px; padding: 8px 0 8px 12px; border-left: 2px solid var(--line); border-bottom: 1px solid var(--line); }
+    .mem .fact:hover { border-left-color: var(--cr); background: var(--card); }
+    .mem .fact .t { flex: 1; user-select: text; }
+    .mem .d { color: var(--mute); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }
+    .mem .del { flex: none; width: 26px; height: 24px; padding: 0; background: none; border: 1px solid transparent; color: var(--mute); font: 400 18px/1 var(--ui); cursor: pointer; }
+    .mem .del:hover { color: var(--wh); background: var(--cr); }
+    .mem .diary { padding: 8px 0 8px 12px; border-left: 2px solid var(--pu); margin-bottom: 8px; }
+    .mem .diary p { margin: 2px 0 0; color: rgba(246, 243, 250, 0.82); user-select: text; }
+    .btn { margin-top: 20px; padding: 8px 16px; background: none; border: 1px solid var(--line); color: var(--mute); font: inherit; cursor: pointer; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+    .btn:hover { color: var(--wh); border-color: var(--cr); }
+    .btn.hot { background: var(--cr); border-color: var(--cr); color: var(--wh); }
+    .btn.small { margin-top: 0; padding: 7px 16px; min-width: 150px; }
+    .keybox { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; max-width: 330px; }
+    .keyline { display: flex; gap: 8px; }
+    .keyline .btn.small { min-width: 0; }
+    .keystat { font-size: 12px; color: var(--mute); text-align: right; min-height: 16px; }
+    .keystat.ok { color: var(--gr); }
+    .keystat.bad { color: var(--cr); }
+    .txt.key { min-width: 200px; text-align: center; cursor: pointer; color: var(--gr); caret-color: transparent; }
+    .txt.key:focus { border-color: var(--cr); color: var(--wh); }
+    .log .fact { font-size: 12px; gap: 10px; }
+    .log .fact .k { flex: none; width: 62px; color: var(--pu); letter-spacing: 0.06em; }
+    .log .fact .t { word-break: break-word; }
+    .log .fact.bad { border-left-color: var(--cr); }
+  </style>
+</head>
+<body>
+  <div class="bar"><div class="dot"></div><div class="t">Капри</div><div class="s">настройки</div><div class="x" id="close"></div></div>
+  <div class="main">
+    <nav id="nav"></nav>
+    <div id="pages" style="flex:1;display:flex"></div>
+  </div>
+  <script type="module" src="./settings.ts"></script>
+</body>
+</html>

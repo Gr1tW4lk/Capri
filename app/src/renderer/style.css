@@ -1,0 +1,363 @@
+:root {
+  --mag: #ff2d95;
+  --cyan: #19e6ff;
+  --ink: #0a0618;
+  --vio: #7b4dff;
+  /* палитра новой Капри */
+  --k: #07040c;
+  --card: rgba(9, 5, 15, 0.95);
+  --cr: #ff0846;
+  --gr: #00fa6b;
+  --pu: #c536ca;
+  --wh: #f6f3fa;
+  --mute: rgba(246, 243, 250, 0.46);
+  --ui: Bahnschrift, 'Segoe UI', sans-serif;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* пиксельный слой (pixel.ts): гаджеты и эффекты на сетке «пикселей», без сглаживания */
+#pix {
+  position: fixed;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* героиня: мышь «видит» только нарисованные части, а не прямоугольник вокруг */
+svg.rig {
+  position: fixed;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+svg.rig polygon, svg.rig rect, svg.rig circle, svg.rig ellipse, svg.rig path, svg.rig polyline, svg.rig line {
+  pointer-events: visiblePainted;
+}
+svg.rig.ghost, svg.rig.ghost *,
+svg.rig.afterimage, svg.rig.afterimage * {
+  pointer-events: none !important;
+  z-index: 1;
+}
+
+#flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+  mix-blend-mode: screen;
+  z-index: 4;
+}
+
+.bubble {
+  position: fixed;
+  max-width: 320px;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(4px 4px 0 var(--pu));
+}
+.bubble.hidden { display: none; }
+.bubble-card {
+  position: relative;
+  padding: 9px 14px 11px 15px;
+  background: var(--card);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+.bubble-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cr); }
+.bubble-tag {
+  font: 600 10px/1 var(--ui);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gr);
+  margin-bottom: 6px;
+}
+.bubble-text {
+  font: 400 16px/1.38 var(--ui);
+  color: var(--wh);
+  white-space: pre-wrap;
+}
+.bubble-text .glitch-char { color: var(--cr); }
+/* режим съёмки: пузыри крупнее — читаются в ролике и после сжатия YouTube */
+body.film .bubble { max-width: 470px; }
+body.film .bubble-card { padding: 12px 19px 15px 21px; }
+body.film .bubble-card::before { width: 4px; }
+body.film .bubble-tag { font-size: 13px; }
+body.film .bubble-text { font-size: 24px; }
+body.film .heard { font-size: 20px; }
+
+/* ---------- большие сцены (stage.ts) ---------- */
+#stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+#stage [data-hit], #stage [data-drag], #stage [data-close] { pointer-events: auto; }
+#stage .st-layer { position: absolute; left: 0; top: 0; overflow: visible; }
+#stage .st-wrap { position: absolute; inset: 0; }
+#stage .st-abs { position: absolute; left: 0; top: 0; }
+#stage .st-hit { position: absolute; border-radius: 50%; }
+#stage svg.stage-rig { position: absolute; overflow: visible; pointer-events: none; }
+#stage .rgb { filter: drop-shadow(-6px 0 0 rgba(255, 8, 70, 0.8)) drop-shadow(6px 0 0 rgba(0, 250, 107, 0.65)); }
+#stage .glitch-char { color: var(--cr); }
+
+/* диалоговое окно: чёрная карточка со срезанным углом, малиновая черта, жёсткая фиолетовая тень со сдвигом */
+.dlg {
+  position: absolute;
+  max-width: min(420px, 34vw);
+  min-width: 200px;
+  filter: drop-shadow(5px 5px 0 var(--pu));
+}
+.dlg-card {
+  position: relative;
+  padding: 12px 20px 15px 18px;
+  background: var(--card);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.dlg-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cr); }
+.dlg-name {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 7px;
+  font: 600 11px/1 var(--ui);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gr);
+}
+.dlg-emo { font-weight: 400; letter-spacing: 0.06em; text-transform: none; color: var(--mute); font-size: 12px; }
+.dlg-emo:empty { display: none; }
+.dlg-emo::before { content: '— '; }
+.dlg-text {
+  min-height: 1.4em;
+  font: 400 clamp(17px, 2.05vh, 23px)/1.42 var(--ui);
+  color: var(--wh);
+  white-space: pre-wrap;
+}
+.dlg-next {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid var(--gr);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  opacity: 0;
+}
+.dlg.more .dlg-next { animation: dlg-blink 0.9s steps(2) infinite; }
+@keyframes dlg-blink { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* хвостик к голове */
+.dlg-tail { position: absolute; bottom: -13px; width: 22px; height: 14px; background: var(--card); display: none; }
+.dlg.tail-l .dlg-tail { display: block; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.dlg.tail-r .dlg-tail { display: block; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.dlg-small .dlg-text { font-size: clamp(15px, 1.7vh, 19px); }
+.dlg-small .dlg-card { padding: 9px 16px 11px 15px; }
+/* внутри окна — как субтитры созвона */
+.dlg-inwin {
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  max-width: 86%;
+  filter: drop-shadow(4px 4px 0 var(--pu));
+}
+.dlg-inwin .dlg-text { font-size: clamp(15px, 1.8vh, 20px); }
+.dlg-inwin .dlg-card { padding: 9px 16px 11px 15px; }
+
+/* окно с лицом: строгая рамка, тёмный заголовок, лицо на весь экран окна */
+.fw {
+  position: absolute;
+  background: var(--k);
+  outline: 1px solid rgba(255, 8, 70, 0.85);
+  box-shadow: 9px 9px 0 var(--pu);
+  transform-origin: 50% 50%;
+}
+.fw-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 14px;
+  background: var(--k);
+  color: var(--wh);
+  font: 400 13px/1 var(--ui);
+  cursor: move;
+  user-select: none;
+}
+.fw-dot { width: 8px; height: 8px; background: var(--gr); transform: rotate(45deg); }
+.fw-title { letter-spacing: 0.04em; }
+.fw-sub { color: var(--mute); font-size: 12px; }
+.fw-btns { margin-left: auto; display: flex; height: 100%; }
+.fw-b { position: relative; width: 44px; height: 100%; }
+.fw-min::after { content: ''; position: absolute; left: 17px; right: 17px; top: 17px; height: 1px; background: var(--mute); }
+.fw-max::after { content: ''; position: absolute; left: 17px; top: 12px; width: 9px; height: 9px; border: 1px solid var(--mute); }
+.fw-x { cursor: pointer; }
+.fw-x::before, .fw-x::after { content: ''; position: absolute; left: 15px; right: 15px; top: 16px; height: 1px; background: var(--wh); transform: rotate(45deg); }
+.fw-x::after { transform: rotate(-45deg); }
+.fw-x:hover { background: var(--cr); }
+.fw-body { position: absolute; top: 34px; left: 0; right: 0; bottom: 0; overflow: hidden; background: var(--cr); }
+.fw-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 5px); }
+
+/* манга: одна крупная надпись, одна тень */
+.manga-p { position: absolute; inset: 0; background: #000; }
+.manga-p.flash { background: #fcfcfc; }
+.manga-text {
+  position: absolute;
+  color: var(--wh);
+  font: 700 clamp(64px, 12vh, 190px)/0.9 var(--ui);
+  white-space: pre-line;
+  text-shadow: 7px 7px 0 var(--pu);
+  transform-origin: 0 50%;
+}
+
+/* что она услышала от тебя (распознанная речь) — тихо, внизу по центру */
+.heard {
+  position: fixed;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  max-width: 50vw;
+  padding: 6px 14px 7px 12px;
+  background: rgba(9, 5, 15, 0.82);
+  border-left: 3px solid var(--gr);
+  color: var(--mute);
+  font: 400 14px/1.35 var(--ui);
+  pointer-events: none;
+  z-index: 5;
+}
+.heard::before { content: 'ты: '; color: var(--gr); letter-spacing: 0.04em; }
+.heard.hidden { display: none; }
+
+/* призрачный курсор Капри и карточка «Капри хочет…» */
+.ghost { position: fixed; left: 0; top: 0; z-index: 7; pointer-events: none; will-change: transform; filter: drop-shadow(0 0 5px rgba(255, 8, 70, 0.75)); }
+.ghost.hidden { display: none; }
+.ghost-trail { z-index: 6; filter: hue-rotate(-28deg) saturate(1.4); }
+.confirm { position: fixed; z-index: 8; width: 340px; pointer-events: auto; filter: drop-shadow(5px 5px 0 var(--pu)); }
+.confirm.hidden { display: none; }
+.confirm-card { position: relative; padding: 12px 18px 14px 18px; background: var(--card); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.confirm-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gr); }
+.confirm-tag { font: 600 10px/1 var(--ui); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gr); margin-bottom: 7px; }
+.confirm-title { font: 600 17px/1.3 var(--ui); color: var(--wh); }
+.confirm-detail { font: 400 13px/1.4 var(--ui); color: var(--mute); margin-top: 4px; max-height: 56px; overflow: hidden; word-break: break-word; }
+.confirm-btns { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.confirm-btns button { font: 600 14px/1 var(--ui); padding: 8px 20px; border: 0; cursor: pointer; color: var(--k); background: var(--gr); clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); }
+.confirm-btns .confirm-no { background: transparent; color: var(--wh); box-shadow: inset 0 0 0 1px var(--mute); }
+.confirm-btns button:hover { filter: brightness(1.15); }
+.confirm-hint { font: 400 11px/1.2 var(--ui); color: var(--mute); margin-left: 4px; }
+.confirm-bar { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--cr); width: 100%; }
+
+/* перевод выделенного (translate.ts) — та же карточка, что «Капри хочет…» */
+.trans { position: fixed; z-index: 8; width: 400px; pointer-events: auto; filter: drop-shadow(5px 5px 0 var(--pu)); }
+.trans.hidden { display: none; }
+.trans-card { position: relative; padding: 11px 16px 13px 18px; background: var(--card); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.trans-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cr); }
+.trans-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.trans-tag { font: 600 10px/1 var(--ui); letter-spacing: 0.3em; text-transform: uppercase; color: var(--gr); }
+.trans-dir { font: 600 10px/1 var(--ui); letter-spacing: 0.18em; color: var(--mute); }
+.trans-x { margin-left: auto; width: 24px; height: 22px; padding: 0; border: 0; background: none; color: var(--mute); font: 400 18px/1 var(--ui); cursor: pointer; }
+.trans-x:hover { color: var(--wh); background: var(--cr); }
+.trans-src { font: 400 12px/1.4 var(--ui); color: var(--mute); max-height: 50px; overflow: hidden; word-break: break-word; border-left: 2px solid var(--line, #241638); padding-left: 8px; margin-bottom: 8px; white-space: pre-wrap; }
+.trans-out { font: 400 16px/1.42 var(--ui); color: var(--wh); max-height: 260px; overflow-y: auto; word-break: break-word; white-space: pre-wrap; user-select: text; }
+.trans-out.err { color: var(--mute); font-size: 14px; }
+.trans-out.wait::after { content: '▮'; color: var(--cr); animation: comm-blink 0.7s steps(2) infinite; }
+.trans-foot { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
+.trans-copy { font: 600 13px/1 var(--ui); padding: 7px 16px; border: 0; cursor: pointer; color: var(--k); background: var(--gr); clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%); }
+.trans-copy:hover { filter: brightness(1.15); }
+.trans-by { font: 400 11px/1.2 var(--ui); color: var(--mute); margin-left: auto; }
+body.film .trans-out { font-size: 20px; }
+
+/* режим фокуса (focus.ts): табличка-таймер, свисает с верхнего края экрана */
+.focus { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 7; pointer-events: none; display: flex; align-items: center; gap: 10px;
+  padding: 7px 16px 8px; background: var(--card); font: 600 12px/1 var(--ui); letter-spacing: 0.22em; text-transform: uppercase; color: var(--wh);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px)); filter: drop-shadow(0 3px 0 var(--pu)); }
+.focus.hidden { display: none; }
+.focus-dot { width: 7px; height: 7px; background: var(--cr); transform: rotate(45deg); animation: comm-blink 1.2s steps(2) infinite; }
+.focus-ph { color: var(--cr); }
+.focus-t { font: 600 16px/1 var(--ui); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.focus-r { color: var(--mute); letter-spacing: 0.1em; }
+.focus.break .focus-dot { background: var(--gr); animation-duration: 2.4s; }
+.focus.break .focus-ph { color: var(--gr); }
+.focus.nag { animation: focus-shake 0.12s steps(2) 6; }
+@keyframes focus-shake { 50% { transform: translateX(calc(-50% + 4px)); } }
+body.film .focus { font-size: 15px; } body.film .focus-t { font-size: 21px; }
+
+/* настройки: без призрачного курсора; слабые глитчи — без цветных разводов */
+body.no-ghost .ghost { display: none !important; }
+body.calm-fx .comm.rgb { filter: none; }
+
+/* Konami-код: она переливается радугой */
+.rainbow { animation: rainbow 1.2s steps(12) infinite; }
+@keyframes rainbow { from { filter: hue-rotate(0deg) saturate(1.4); } to { filter: hue-rotate(360deg) saturate(1.4); } }
+
+/* игровой режим: плашка «на связи» в углу экрана (comm.ts). Мышь не ловит — клики идут в игру */
+.comm {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  background: var(--k);
+  transform-origin: 50% 50%;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  filter: drop-shadow(3px 3px 0 var(--pu));
+  opacity: 0.94;
+}
+.comm.hidden { display: none; }
+.comm.rgb { filter: drop-shadow(-3px 0 0 var(--gr)) drop-shadow(3px 0 0 var(--cr)); }
+.comm-bar {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px 0 8px;
+  font: 600 9px/1 var(--ui);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-left: 3px solid var(--cr);
+}
+.comm-dot { width: 6px; height: 6px; background: var(--gr); transform: rotate(45deg); animation: comm-blink 1.6s steps(2) infinite; flex: none; }
+.comm.live .comm-dot { background: var(--cr); animation-duration: 0.5s; }
+.comm-name { color: var(--gr); }
+.comm-st { color: var(--mute); letter-spacing: 0.12em; }
+.comm-lv { margin-left: auto; display: flex; align-items: flex-end; gap: 2px; height: 10px; }
+.comm-lv div { width: 3px; background: var(--mute); height: 3px; opacity: 0.5; }
+.comm-lv div.on { background: var(--gr); opacity: 1; }
+.comm-lv div:nth-child(1).on { height: 4px; }
+.comm-lv div:nth-child(2).on { height: 6px; }
+.comm-lv div:nth-child(3).on { height: 8px; }
+.comm-lv div:nth-child(4).on { height: 9px; }
+.comm-lv div:nth-child(5).on { height: 10px; background: var(--cr); }
+.comm-face {
+  position: absolute;
+  left: 3px; right: 3px; top: 22px; bottom: 3px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 100%, #2a0c3a 0, #12081c 55%, #0a0512 100%);
+}
+.comm-scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 4px); }
+@keyframes comm-blink { 50% { opacity: 0.25; } }

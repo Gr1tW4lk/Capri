@@ -1,0 +1,57 @@
+# секреты
+.env
+*.env.local
+
+# только для себя: кадры из аниме, серии, музыка Netflix
+reference/
+серии с капри/
+от куда брать озвучку капри/
+музыка/
+assets/music/intro_high_forever*
+пример.mp4
+
+# сборка (tools/release/build.py)
+node_modules/
+dist/
+out/
+.venv/
+.venv-build/
+core/build/
+app/build/
+__pycache__/
+
+# локальные кэши
+.cache/
+tools/.venv/
+
+# Рабочие материалы, проверки на локальных данных и старые макеты
+/.claude/
+/TZ.md
+/app/.npmrc
+/tools/preview/
+/tools/scripts/
+/tools/model/*
+!/tools/model/fable/
+
+# Личные настройки и кэш
+.env.*
+*.env
+*.key
+*.pem
+*.pfx
+*.db
+*.db-*
+*.log
+*.pyc
+key.bin
+settings.json
+memory_view.json
+/voice_cache/
+*.mp4
+*.mkv
+*.webm
+
+# Включаем только тему из публичного релиза
+/assets/music/*
+!/assets/music/intro_theme.ogg
+!/assets/music/intro_theme.beats.json

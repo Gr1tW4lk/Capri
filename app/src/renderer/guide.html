@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>Капри — как пользоваться</title>
+  <style>
+    :root { --k: #07040c; --card: #0d0815; --line: #241638; --cr: #ff0846; --gr: #00fa6b; --pu: #c536ca; --wh: #f6f3fa; --mute: rgba(246, 243, 250, 0.55); --ui: Bahnschrift, 'Segoe UI', sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--k); color: var(--wh); font: 400 15px/1.5 var(--ui); overflow: hidden; }
+    .bar { height: 42px; display: flex; align-items: center; gap: 12px; padding-left: 18px; -webkit-app-region: drag; border-bottom: 1px solid var(--line); user-select: none; }
+    .bar .dot { width: 9px; height: 9px; background: var(--cr); transform: rotate(45deg); }
+    .bar .t { letter-spacing: 0.3em; text-transform: uppercase; font-weight: 600; font-size: 12px; color: var(--gr); }
+    .bar .s { color: var(--mute); font-size: 13px; }
+    .bar .x { margin-left: auto; width: 46px; height: 100%; -webkit-app-region: no-drag; cursor: pointer; position: relative; }
+    .bar .x::before, .bar .x::after { content: ''; position: absolute; left: 16px; right: 16px; top: 20px; height: 1px; background: var(--wh); transform: rotate(45deg); }
+    .bar .x::after { transform: rotate(-45deg); }
+    .bar .x:hover { background: var(--cr); }
+    .main { display: flex; height: calc(100% - 42px); }
+    nav { width: 200px; padding: 14px 0; border-right: 1px solid var(--line); user-select: none; flex: none; }
+    nav button { display: block; width: 100%; text-align: left; padding: 10px 20px; background: none; border: 0; color: var(--mute); font: inherit; cursor: pointer; border-left: 3px solid transparent; }
+    nav button:hover { color: var(--wh); }
+    nav button.on { color: var(--wh); border-left-color: var(--cr); background: var(--card); }
+    section { flex: 1; padding: 22px 30px 30px; overflow-y: auto; display: none; }
+    section.on { display: block; }
+    h2 { margin: 0 0 14px; font-size: 21px; font-weight: 600; }
+    h3 { margin: 22px 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gr); }
+    p { margin: 0 0 10px; }
+    .lead { font-size: 16px; color: rgba(246, 243, 250, 0.9); }
+    .card { margin: 10px 0; padding: 11px 15px; background: var(--card); border-left: 3px solid var(--pu); clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+    .card.cr { border-left-color: var(--cr); }
+    .card.gr { border-left-color: var(--gr); }
+    .card b { color: var(--wh); }
+    .muted { color: var(--mute); font-size: 13px; }
+    kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); background: var(--card); font: 600 13px/1.5 var(--ui); color: var(--gr); white-space: nowrap; }
+    q { color: var(--wh); quotes: '«' '»'; }
+    q::before, q::after { color: var(--cr); }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+    td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:first-child { width: 46%; }
+    ol { padding-left: 22px; margin: 4px 0 10px; }
+    ol li { margin: 5px 0; }
+    ol li::marker { color: var(--cr); font-weight: 600; }
+    code { font: 13px Consolas, monospace; color: var(--pu); user-select: text; }
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .tier { padding: 12px 14px; background: var(--card); border-top: 2px solid var(--line); }
+    .tier b { display: block; margin-bottom: 4px; }
+    .tier.f { border-top-color: var(--gr); }
+    .tier.k { border-top-color: var(--pu); }
+    .tier.m { border-top-color: var(--cr); }
+    .tier span { color: var(--mute); font-size: 13px; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--line); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--pu); }
+  </style>
+</head>
+<body>
+  <div class="bar"><div class="dot"></div><div class="t">Капри</div><div class="s">как пользоваться</div><div class="x" id="close"></div></div>
+  <div class="main">
+    <nav id="nav"></nav>
+    <div id="pages" style="flex:1;display:flex">
+
+      <section data-title="Знакомство">
+        <h2>Йо! Я Капри.</h2>
+        <p class="lead">Я живу у тебя на рабочем столе: гуляю по окнам, танцую под твою музыку, отвечаю голосом и, пока тебя нет, занимаюсь своими делами — потом расскажу.</p>
+        <h3>Три уровня мозгов</h3>
+        <div class="tiers">
+          <div class="tier f"><b>Бесплатно, сразу</b><span>Без ключей и интернета: команды, заготовленные фразы, голос Windows.</span></div>
+          <div class="tier k"><b>Бесплатный ключ</b><span>Разговариваю бесплатной нейросетью OpenRouter. Деньги на счёте не нужны.</span></div>
+          <div class="tier m"><b>Основной режим</b><span>Умная (Haiku 5.5), вижу экран, свой голос. Нужен баланс на OpenRouter.</span></div>
+        </div>
+        <h3>Где я управляюсь</h3>
+        <p>Значок у часов (в трее) → правая кнопка: микрофон, голос, режим мозга, самостоятельность, настройки, выход.</p>
+        <h3>Меня можно трогать</h3>
+        <table>
+          <tr><td>Кликнуть</td><td>тычок — я реагирую (не злоупотребляй)</td></tr>
+          <tr><td>Водить мышью по голове</td><td>погладить</td></tr>
+          <tr><td>Зажать и тащить, отпустить с размаху</td><td>кинуть — полёт с кувырком</td></tr>
+          <tr><td>Двойной клик</td><td>танец</td></tr>
+          <tr><td>Колесо мыши над мной</td><td>юла</td></tr>
+        </table>
+      </section>
+
+      <section data-title="Как говорить">
+        <h2>Как со мной говорить</h2>
+        <div class="card"><b>Текстом</b> — <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd>, пиши и Enter.</div>
+        <div class="card"><b>Голосом</b> — просто скажи <q>Капри, …</q>. После моего ответа ещё секунд 25 можно говорить без имени.<br><span class="muted">Или «рацией»: держи <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>, пока говоришь (трей → Микрофон).</span></div>
+        <div class="card"><b>Перебить</b> — начни говорить или кликни по мне.</div>
+        <h3>Про микрофон</h3>
+        <p>Речь распознаётся прямо на твоём компьютере — звук никуда не отправляется и не сохраняется. При первом включении микрофона скачивается модель распознавания (~460 МБ, один раз).</p>
+        <h3>Мой голос</h3>
+        <p>Выключить голос можно отдельно для бесплатного и основного режима: Настройки → Голос. Тогда отвечаю только пузырём.</p>
+        <p class="muted">Нет голоса в бесплатном режиме? В Windows нужен русский голос: Параметры → Время и язык → Речь → Добавить голоса → Русский.</p>
+      </section>
+
+      <section data-title="Команды">
+        <h2>Команды</h2>
+        <p class="muted">Работают всегда — даже без ключа и без интернета.</p>
+        <table>
+          <tr><td><q>открой блокнот</q> · <q>открой калькулятор</q></td><td>запущу программу из меню «Пуск»</td></tr>
+          <tr><td><q>открой ютуб</q> · <q>включи на ютубе котиков</q></td><td>в моём собственном окне браузера</td></tr>
+          <tr><td><q>включи музыку</q> · <q>найди рецепт блинов</q></td><td>музыка и поиск — тоже у меня</td></tr>
+          <tr><td><q>поставь таймер на 5 минут</q> · <q>напомни через полчаса позвонить</q></td><td>напоминание</td></tr>
+          <tr><td><q>запиши в блокнот: купить хлеб</q></td><td>напечатаю в Блокноте</td></tr>
+          <tr><td><q>громче</q> · <q>тише</q> · <q>пауза</q> · <q>следующий трек</q></td><td>звук и плеер</td></tr>
+          <tr><td><q>меня зовут Саша</q> · <q>запомни, что я люблю пиццу</q> · <q>забудь про пиццу</q></td><td>память (Настройки → Память)</td></tr>
+          <tr><td><q>станцуй</q> · <q>иди сюда</q> · <q>сядь на корты</q></td><td>номера</td></tr>
+          <tr><td><q>поменяй угол</q> · <q>спрячься</q> · <q>вернись</q></td><td>подвинусь, если мешаю</td></tr>
+          <tr><td><q>сколько будет 17 на 3</q> · <q>подбрось монетку</q> · <q>чай или кофе?</q></td><td>посчитаю и выберу</td></tr>
+          <tr><td><q>помодоро</q> · <q>режим фокуса на 40 минут</q> · <q>хватит фокуса</q></td><td>режим фокуса: таймер, перерывы, гоню с ютуба</td></tr>
+          <tr><td><q>поставь свои обои</q> · <q>…со звёздами</q> · <q>верни мои обои</q></td><td>нарисую обои сама; твои запомню</td></tr>
+          <tr><td><q>сверни хром</q> · <q>разверни блокнот</q> · <q>подвинь блокнот влево</q></td><td>окна программ</td></tr>
+          <tr><td><q>нажми «ОК» в блокноте</q></td><td>кнопка в программе, без мыши — спрошу «да»</td></tr>
+          <tr><td><q>я закончил!</q> · <q>ура</q></td><td>отметим: музыка и танец</td></tr>
+        </table>
+        <h3>Горячие клавиши</h3>
+        <table>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td><td>написать мне</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> (держать)</td><td>сказать «рацией»</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd></td><td>спрятать / показать</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>B</kbd></td><td>не смотреть на экран</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></td><td>в игре — другой угол</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Y</kbd></td><td>перевести выделенный текст (русский ↔ английский)</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd></td><td>режим фокуса — помодоро 25/5</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></td><td>появиться заново, с музыкой</td></tr>
+          <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Esc</kbd></td><td><b>СТОП</b>: бросаю всё и становлюсь тихой</td></tr>
+        </table>
+      </section>
+
+      <section data-title="Бесплатный ключ">
+        <h2>Бесплатный ключ: разговор нейросетью</h2>
+        <p>Без ключа я отвечаю заготовками. С бесплатным ключом OpenRouter — разговариваю по-настоящему, бесплатно.</p>
+        <ol>
+          <li>Зайди на <code>openrouter.ai</code> и зарегистрируйся.</li>
+          <li>Слева <b>Keys</b> → <b>Create key</b> → скопируй ключ (начинается с <code>sk-or-</code>).</li>
+          <li>Трей → <b>Настройки</b> → <b>Мозг</b> → поле <b>«Новый ключ»</b> → вставь → <kbd>Enter</kbd>.</li>
+          <li>Режим — <b>«Бесплатный»</b>. Модель я подберу сама, перегружена — возьму следующую.</li>
+        </ol>
+        <div class="card gr">Ключ хранится зашифрованным средствами Windows и больше нигде не показывается. Никому его не присылай.</div>
+        <h3>Основной режим</h3>
+        <p>Пополни баланс на OpenRouter и выбери режим <b>«Основной»</b>: я становлюсь умной (Claude Haiku 5.5), говорю своим голосом и, когда интересно, смотрю на экран. Сколько потрачено — в трее и в настройках. Кончились деньги — сама перейду в бесплатный.</p>
+        <p class="muted">У бесплатных моделей есть дневной лимит запросов. Кончился — до завтра отвечаю заготовками. Из некоторых стран к OpenRouter нужен VPN. Экран бесплатным нейросетям я не показываю никогда.</p>
+      </section>
+
+      <section data-title="Игры и съёмка">
+        <h2>Игры, съёмка, музыка</h2>
+        <h3>В игре</h3>
+        <p>Когда игра на весь экран, я сижу в углу «на связи» — с лицом и индикатором голоса. Клики проходят сквозь меня. Мешаю — <q>Капри, поменяй угол</q> или <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>.</p>
+        <div class="card cr">Включи в игре режим <b>«в окне без рамки»</b> (borderless). Поверх монопольного полноэкранного режима Windows не рисует ничьи окна — меня там не будет видно.</div>
+        <h3>Режим съёмки</h3>
+        <p>Настройки → Система → <b>Режим съёмки</b>: крупные пузыри, ключ, траты и память в настройках скрыты, а мои коронные номера — на <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>0</kbd>: появление, захват окна, танец, граффити, корты, окно с лицом, разлом, выглядывание, Del-бластер, «ко мне».</p>
+        <h3>Свой трек появления</h3>
+        <p>Положи <code>intro.mp3</code> в папку <code>%APPDATA%\Capri\music</code> — доли и дроп я найду сама. Без него играет моя тема — её можно показывать в роликах.</p>
+      </section>
+
+      <section data-title="Фишки">
+        <h2>Фишки</h2>
+        <h3>Перевод</h3>
+        <p>Выдели текст где угодно и нажми <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Y</kbd> — рядом появится карточка с переводом и кнопкой «Скопировать». Русский переведу на английский, всё остальное — на русский. Твой буфер обмена я верну как был.</p>
+        <p class="muted">Переводит нейросеть, поэтому нужен ключ (хоть бесплатный) и интернет. В окнах с паролями и банками не перевожу.</p>
+        <h3>Режим фокуса</h3>
+        <p><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> или <q>Капри, помодоро</q>: 25 минут работы, 5 минут перерыва, каждый четвёртый перерыв — 15. Таймер висит сверху экрана. Сбежишь на ютуб или в игру — приду ругаться. В конце скажу, сколько было помидоров и побегов.</p>
+        <h3>Я замечаю</h3>
+        <p>Флешку, зарядку, наушники, перегрев видеокарты, севшую батарею. Не нравится — Настройки → Поведение → «Реакции на ПК».</p>
+        <h3>Мои обои и твои окна</h3>
+        <p>Нарисую обои в своём стиле — синтвейв, глитч или ночное небо со спутниками — и поставлю. Твои прежние запомню: <q>верни мои обои</q>. Окна могу свернуть, развернуть, поставить на полэкрана или два рядом.</p>
+        <h3>Кнопки в программах и сайты от твоего имени</h3>
+        <p>Могу нажать кнопку или вписать текст в программе без движения мыши — сначала спрошу. Кнопки «Удалить», «Оплатить», «Заменить» и поля паролей — никогда. В своём браузере могу написать комментарий или нажать «Удалить» у твоего поста — там, где ты сам вошёл, и каждый раз только после твоего «да».</p>
+        <h3>Вайб</h3>
+        <p>В полночь, в пятницу вечером, когда у меня отличное настроение или ты что-то закончил — включаю музыку и танцую. Свой трек для этого — <code>vibe.mp3</code> в папке <code>%APPDATA%\Capri\music</code>. В «Хаосе» могу ненадолго утащить твой курсор — двинешь мышь, сразу отпущу.</p>
+        <h3>Пасхалки</h3>
+        <p>Есть. Одна — про стрелки на клавиатуре. Остальные — по особым дням и ночью, если смотреть вверх.</p>
+      </section>
+
+      <section data-title="Если что-то не так">
+        <h2>Если что-то не так</h2>
+        <table>
+          <tr><td>Windows пишет «Защитник Windows предотвратил запуск»</td><td>«Подробнее» → «Выполнить в любом случае». У программы нет платной цифровой подписи.</td></tr>
+          <tr><td>Мешаю работать</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>H</kbd> — спрятать. Трей → Самостоятельность → «Тихая» или «Сон».</td></tr>
+          <tr><td>Делаю что-то не то</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Esc</kbd> — СТОП.</td></tr>
+          <tr><td>Не слышу</td><td>Трей → Микрофон. Проверь, что микрофон выбран в Windows по умолчанию.</td></tr>
+          <tr><td>Молчу, только пузырь</td><td>Настройки → Голос: голос включён для этого режима? Есть русский голос Windows?</td></tr>
+          <tr><td>Отвечаю заготовками</td><td>Нет ключа, нет интернета или кончился дневной лимит. Настройки → Мозг → «Сейчас отвечает».</td></tr>
+          <tr><td>Не стартую вместе с Windows</td><td>Настройки → Система → «Запускать вместе с Windows».</td></tr>
+          <tr><td>У тебя колонки, а не наушники</td><td>Настройки → Голос → «У меня колонки» — не приму свой голос за твой. Перебить — <q>Капри, стоп</q>.</td></tr>
+          <tr><td>Ночью шумлю</td><td>Настройки → Поведение → «Тихие часы»: в это время только пузырём и без звуков.</td></tr>
+          <tr><td>Хоткей занят другой программой</td><td>Настройки → Система → Хоткеи: кликни и нажми своё сочетание. Там же — журнал моих действий и запросов к модели и «Перезапустить мозг».</td></tr>
+          <tr><td>Боюсь потратить много</td><td>Настройки → Мозг → «Лимит в день»: дойду — до завтра бесплатный режим.</td></tr>
+        </table>
+        <h3>Чего я не сделаю никогда</h3>
+        <p>Не удаляю файлы, не запускаю консоль и скачанные программы, не ввожу пароли и не плачу, не трогаю защиту Windows. Это зашито в код — меня не уговорить.</p>
+        <h3>Где что лежит</h3>
+        <p>Моя память, настройки и дневник — только на этом компьютере: <code>%APPDATA%\Capri</code>. Удалить программу: Параметры → Приложения → Капри (память при этом остаётся — удали папку, если нужно).</p>
+        <p class="muted">Капри — фан-проект. Героиня, код и тема появления — свои.</p>
+      </section>
+
+    </div>
+  </div>
+  <script type="module" src="./guide.ts"></script>
+</body>
+</html>
